@@ -12,6 +12,7 @@ import 'package:to_dont_list/main.dart';
 import 'package:to_dont_list/objects/books.dart';
 import 'package:to_dont_list/widgets/book_dialog.dart';
 import 'package:to_dont_list/widgets/book_list_item.dart';
+import 'package:to_dont_list/widgets/book_status_card.dart';
 
 void main() {
   test('Color matches each status', () {
@@ -154,4 +155,15 @@ void main() {
 
       expect(find.byType(BookListItem), findsNWidgets(2));
     });
+
+    testWidgets('All three BookStatusView widgets display',
+        (tester) async {
+          await tester.pumpWidget(const MaterialApp(home: BookList()));
+          
+          expect(find.byType(BookStatusView), findsNWidgets(3));
+          
+        
+
+      }
+    );
 }
