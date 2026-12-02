@@ -25,6 +25,7 @@ class _BookListState extends State<BookList> {
       final index = books.indexOf(book);
       books[index] = book.copyWith(status: newStatus);
     });
+    update();
   }
 
   void _handleDeleteItem(Books book) {
@@ -48,32 +49,37 @@ class _BookListState extends State<BookList> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
-          title: Text(
-            'Book List',
-            style: Theme.of(context).textTheme.headlineLarge,
-          ),
-          centerTitle: true,
+      appBar: AppBar(
+        title: Text(
+          'Book List',
+          style: Theme.of(context).textTheme.headlineLarge,
+        ),
+        centerTitle: true,
       ),
-
-        body: Column(
+      body: Center(
+        child: Column(
+          spacing: 8.0,
           children: [
-            BookStatusCard(
+            BookStatusView(
               status: BookStatus.finished,
               books: books,
               onStatusChanged: _handleListChanged,
-              onDeleteItem: _handleDeleteItem),
-              BookStatusCard(
+              onDeleteItem: _handleDeleteItem,
+              title: "Finished"),
+            BookStatusView(
               status: BookStatus.started,
               books: books,
               onStatusChanged: _handleListChanged,
-              onDeleteItem: _handleDeleteItem),
-              BookStatusCard(
+              onDeleteItem: _handleDeleteItem,
+              title: 'Reading'),
+            BookStatusView(
               status: BookStatus.unopened,
               books: books,
               onStatusChanged: _handleListChanged,
-              onDeleteItem: _handleDeleteItem),
-          ]
+              onDeleteItem: _handleDeleteItem,
+              title: 'New'),
+            ]
+          ),
         ),
         //changed color of the action button on the bottom.
         floatingActionButton: FloatingActionButton(
@@ -86,6 +92,11 @@ class _BookListState extends State<BookList> {
                   });
             },
             child: const Icon(Icons.add)));
+  }
+  void update() {
+    setState((){
+      
+    });
   }
 }
 //added color and text themes
@@ -109,4 +120,5 @@ void main() {
       ),
       home: const BookList(),
     ));
+    
 }
