@@ -1,9 +1,9 @@
 // Started with https://docs.flutter.dev/development/ui/widgets-intro
 import 'package:flutter/material.dart';
 import 'package:to_dont_list/objects/books.dart';
-import 'package:to_dont_list/widgets/book_list_item.dart';
 import 'package:to_dont_list/widgets/book_dialog.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:to_dont_list/widgets/book_status_card.dart';
 
 class BookList extends StatefulWidget {
   const BookList({super.key});
@@ -56,15 +56,24 @@ class _BookListState extends State<BookList> {
           centerTitle: true,
       ),
 
-        body: ListView(
-          padding: const EdgeInsets.symmetric(vertical: 8.0),
-          children: books.map((book) {
-            return BookListItem(
-              book: book,
+        body: Column(
+          children: [
+            BookStatusCard(
+              status: BookStatus.finished,
+              books: books,
               onStatusChanged: _handleListChanged,
-              onDeleteItem: _handleDeleteItem,
-            );
-          }).toList(),
+              onDeleteItem: _handleDeleteItem),
+              BookStatusCard(
+              status: BookStatus.started,
+              books: books,
+              onStatusChanged: _handleListChanged,
+              onDeleteItem: _handleDeleteItem),
+              BookStatusCard(
+              status: BookStatus.unopened,
+              books: books,
+              onStatusChanged: _handleListChanged,
+              onDeleteItem: _handleDeleteItem),
+          ]
         ),
         //changed color of the action button on the bottom.
         floatingActionButton: FloatingActionButton(
