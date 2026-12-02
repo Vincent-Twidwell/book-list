@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:to_dont_list/objects/books.dart';
 import 'package:to_dont_list/widgets/book_list_item.dart';
 
-class BookStatusCard extends Card {
-  BookStatusCard({
+class BookStatusCard extends StatefulWidget{
+  const BookStatusCard({
     super.key,
     required this.status,
     required this.books,
@@ -14,18 +14,25 @@ class BookStatusCard extends Card {
   final List<Books> books;
   final BookStatusChangedCallback onStatusChanged;
   final BookRemovedCallback onDeleteItem;
-  List<Books> booksWithStatus = [];
+
+  @override
+  State<BookStatusCard> createState() => _BookStatusCardState();
+}
+
+class _BookStatusCardState extends State<BookStatusCard> {
+  final List<Books> booksWithStatus = [];
+
   List<Books> findBooksWithStatus(){
     String comparison;
-    if (status == BookStatus.finished){
+    if (widget.status == BookStatus.finished){
       comparison = "read";
-    }else if (status == BookStatus.started){
+    }else if (widget.status == BookStatus.started){
       comparison = "reading";
     }else{
       comparison = "new";
     }
     
-    for (var book in books){
+    for (var book in widget.books){
       String stat = book.getStatus();
       if (stat == comparison){
         booksWithStatus.add(book);
@@ -37,17 +44,17 @@ class BookStatusCard extends Card {
   @override
   Widget build(BuildContext context){
     findBooksWithStatus();
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16.0),
+    return Card(
       child: Column(
         children:[
+          Text("${widget.status}"),
           ListView(
             padding: const EdgeInsets.symmetric(vertical: 8.0),
             children: booksWithStatus.map((book) {
               return BookListItem(
                 book: book,
-                onStatusChanged: onStatusChanged,
-                onDeleteItem: onDeleteItem,
+                onStatusChanged: widget.onStatusChanged,
+                onDeleteItem: widget.onDeleteItem,
               );
             }).toList(),
           ),

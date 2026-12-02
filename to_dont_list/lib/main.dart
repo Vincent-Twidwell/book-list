@@ -56,24 +56,34 @@ class _BookListState extends State<BookList> {
           centerTitle: true,
       ),
 
-        body: Column(
-          children: [
-            BookStatusCard(
-              status: BookStatus.finished,
-              books: books,
-              onStatusChanged: _handleListChanged,
-              onDeleteItem: _handleDeleteItem),
-              BookStatusCard(
-              status: BookStatus.started,
-              books: books,
-              onStatusChanged: _handleListChanged,
-              onDeleteItem: _handleDeleteItem),
-              BookStatusCard(
-              status: BookStatus.unopened,
-              books: books,
-              onStatusChanged: _handleListChanged,
-              onDeleteItem: _handleDeleteItem),
-          ]
+        body: Center(
+          child: Column(
+            spacing: 8.0,
+            children: [
+              const Card(
+                child: Text("Test")
+              ),
+              ListView(
+                children:[
+                  BookStatusCard(
+                    status: BookStatus.finished,
+                    books: books,
+                    onStatusChanged: _handleListChanged,
+                    onDeleteItem: _handleDeleteItem),
+                  BookStatusCard(
+                    status: BookStatus.started,
+                    books: books,
+                    onStatusChanged: _handleListChanged,
+                    onDeleteItem: _handleDeleteItem),
+                  BookStatusCard(
+                    status: BookStatus.unopened,
+                    books: books,
+                    onStatusChanged: _handleListChanged,
+                    onDeleteItem: _handleDeleteItem),
+                ]
+              ),
+            ]
+          ),
         ),
         //changed color of the action button on the bottom.
         floatingActionButton: FloatingActionButton(
