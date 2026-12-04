@@ -1,9 +1,9 @@
 // Started with https://docs.flutter.dev/development/ui/widgets-intro
 import 'package:flutter/material.dart';
 import 'package:to_dont_list/objects/books.dart';
-import 'package:to_dont_list/widgets/book_list_item.dart';
 import 'package:to_dont_list/widgets/book_dialog.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:to_dont_list/widgets/book_status_card.dart';
 
 class BookList extends StatefulWidget {
   const BookList({super.key});
@@ -25,6 +25,7 @@ class _BookListState extends State<BookList> {
       final index = books.indexOf(book);
       books[index] = book.copyWith(status: newStatus);
     });
+    update();
   }
 
   void _handleDeleteItem(Books book) {
@@ -48,23 +49,37 @@ class _BookListState extends State<BookList> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
-          title: Text(
-            'Book List',
-            style: Theme.of(context).textTheme.headlineLarge,
-          ),
-          centerTitle: true,
+      appBar: AppBar(
+        title: Text(
+          'Book List',
+          style: Theme.of(context).textTheme.headlineLarge,
+        ),
+        centerTitle: true,
       ),
-
-        body: ListView(
-          padding: const EdgeInsets.symmetric(vertical: 8.0),
-          children: books.map((book) {
-            return BookListItem(
-              book: book,
+      body: Center(
+        child: Column(
+          spacing: 8.0,
+          children: [
+            BookStatusView(
+              status: BookStatus.finished,
+              books: books,
               onStatusChanged: _handleListChanged,
               onDeleteItem: _handleDeleteItem,
-            );
-          }).toList(),
+              title: "Finished"),
+            BookStatusView(
+              status: BookStatus.started,
+              books: books,
+              onStatusChanged: _handleListChanged,
+              onDeleteItem: _handleDeleteItem,
+              title: 'Reading'),
+            BookStatusView(
+              status: BookStatus.unopened,
+              books: books,
+              onStatusChanged: _handleListChanged,
+              onDeleteItem: _handleDeleteItem,
+              title: 'New'),
+            ]
+          ),
         ),
         //changed color of the action button on the bottom.
         floatingActionButton: FloatingActionButton(
@@ -77,6 +92,11 @@ class _BookListState extends State<BookList> {
                   });
             },
             child: const Icon(Icons.add)));
+  }
+  void update() {
+    setState((){
+      
+    });
   }
 }
 //added color and text themes
@@ -100,4 +120,5 @@ void main() {
       ),
       home: const BookList(),
     ));
+    
 }
